@@ -13,16 +13,14 @@ db = SQLAlchemy()
 
 # 3. Configuración
 class Config:
-    DB_HOST = os.getenv("DB_HOST", "172.31.69.99")       
-    DB_USER = os.getenv("DB_USER", "cloudcontacts_user")
+    DB_HOST = os.getenv("DB_HOST", "172.31.70.8") 
+    DB_USER = os.getenv("DB_USER", "clouduser")
     DB_PASSWORD = os.getenv("DB_PASSWORD", "123456")
-    DB_NAME = os.getenv("DB_NAME", "cloudcontacts_db")
+    DB_NAME = os.getenv("DB_NAME", "cloudcontacts")
     SECRET_KEY = os.getenv("SECRET_KEY", "super_secreto_cloudcontacts")
-
     SQLALCHEMY_DATABASE_URI = (
         f"mysql+pymysql://{DB_USER}:{DB_PASSWORD}@{DB_HOST}/{DB_NAME}"
     )
-
     SQLALCHEMY_TRACK_MODIFICATIONS = False
 
 # 4. Definición del Modelo (Tabla)
